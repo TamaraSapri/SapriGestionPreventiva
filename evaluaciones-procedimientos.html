@@ -27,7 +27,7 @@
 
 <script>
 const SUPABASE_URL='https://xppburgzsglbzxlrzyof.supabase.co', SUPABASE_KEY='sb_publishable_4GcwHbT4Bf1oYN_7V3LnZA_9dZvkP38';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let data={projects:[],people:[],evals:[],comments:[]},current=null;
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'sapri-gp-auth'}});let data={projects:[],people:[],evals:[],comments:[]},current=null;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(t,bad=false){$('#message').innerHTML=t?`<div class="notice ${bad?'error':''}">${esc(t)}</div>`:''}
 function statusClass(s){return s.startsWith('Requiere')?'Requiere':s.startsWith('Pendiente')?'Pendiente':s}
